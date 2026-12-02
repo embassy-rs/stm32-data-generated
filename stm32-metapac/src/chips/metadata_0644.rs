@@ -187,6 +187,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(8),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
                 signal: "ADC_EXT_TRG0",
@@ -359,6 +360,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -550,6 +552,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(9),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[
             PeripheralTrigger {
                 signal: "ADC_EXT_TRG0",
@@ -802,6 +805,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(97),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "FLT0",
@@ -864,6 +868,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -927,6 +932,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(88),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -973,6 +979,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -1020,6 +1027,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             af: Some(10),
         }],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -1036,6 +1044,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -1360,6 +1369,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -1379,6 +1389,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -1395,6 +1406,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -1438,6 +1450,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -1484,6 +1497,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -1736,6 +1750,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -1765,6 +1780,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -1909,6 +1925,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -1992,6 +2009,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -2017,6 +2035,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -2033,6 +2052,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -2049,6 +2069,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -2851,6 +2872,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -2892,6 +2914,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -2979,6 +3002,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -3025,6 +3049,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -3133,6 +3158,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3176,6 +3202,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3219,6 +3246,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3262,6 +3290,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3305,6 +3334,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3348,6 +3378,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3391,6 +3422,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3434,6 +3466,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3477,6 +3510,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3520,6 +3554,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3563,6 +3598,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3606,6 +3642,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -3656,6 +3693,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             dma: Some("GPDMA1"),
             request: Some(6),
         }],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -3702,6 +3740,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -3858,6 +3897,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(68),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -3958,6 +3998,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(70),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -4048,6 +4089,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(72),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -4159,6 +4201,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(109),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -4188,6 +4231,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -4251,6 +4295,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(1),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -4378,6 +4423,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(91),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -4529,6 +4575,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(94),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -4631,6 +4678,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(105),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -4698,6 +4746,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -4765,6 +4814,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -4869,6 +4919,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(102),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -4936,6 +4987,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -5286,6 +5338,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             dma: Some("GPDMA1"),
             request: Some(100),
         }],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -5341,6 +5394,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -5388,6 +5442,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -5440,6 +5495,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -5509,6 +5565,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -5710,6 +5767,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(64),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -5875,6 +5933,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(66),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -6008,6 +6067,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -6150,6 +6210,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -6259,6 +6320,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(96),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -6473,6 +6535,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(52),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -6687,6 +6750,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(54),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -6877,6 +6941,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(56),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -7012,6 +7077,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(58),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -7156,6 +7222,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(60),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -7370,6 +7437,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(62),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -7416,6 +7484,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -7508,6 +7577,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -7797,6 +7867,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(13),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -7872,6 +7943,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -7959,6 +8031,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -8046,6 +8119,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -8214,6 +8288,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(44),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -8346,6 +8421,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(47),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -8478,6 +8554,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(50),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -8659,6 +8736,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(19),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -8840,6 +8918,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(25),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -9011,6 +9090,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(31),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -9162,6 +9242,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(37),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -9245,6 +9326,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             dma: Some("GPDMA1"),
             request: Some(38),
         }],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -9328,6 +9410,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             dma: Some("GPDMA1"),
             request: Some(39),
         }],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -9435,6 +9518,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -9484,6 +9568,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -9500,6 +9585,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -9662,6 +9748,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(80),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -9797,6 +9884,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(82),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -9962,6 +10050,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(84),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -10056,6 +10145,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(86),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -10160,6 +10250,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(99),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -10179,6 +10270,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -10325,6 +10417,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(74),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -10464,6 +10557,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(76),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -10623,6 +10717,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
                 request: Some(78),
             },
         ],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -10700,6 +10795,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -10791,6 +10887,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -10828,6 +10925,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -10844,6 +10942,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         rcc: None,
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,
@@ -10884,6 +10983,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
         }),
         pins: &[],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[
             PeripheralInterrupt {
@@ -10948,6 +11048,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             dma: Some("HPDMA1"),
             request: Some(2),
         }],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -11006,6 +11107,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             dma: Some("HPDMA1"),
             request: Some(3),
         }],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[PeripheralInterrupt {
             signal: "GLOBAL",
@@ -11201,6 +11303,7 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
             },
         ],
         dma_channels: &[],
+        dma_memory_regions: None,
         triggers: &[],
         interrupts: &[],
         afio: None,

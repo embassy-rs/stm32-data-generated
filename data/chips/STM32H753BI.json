@@ -2656,6 +2656,10 @@
               "signal": "CH7",
               "interrupt": "BDMA_Channel7"
             }
+          ],
+          "dma_memory_regions": [
+            "SRAM4",
+            "BKPSRAM"
           ]
         },
         {
@@ -3788,6 +3792,16 @@
               "dma": "MDMA",
               "request": 7
             }
+          ],
+          "dma_memory_regions": [
+            "BANK_1",
+            "BANK_2",
+            "AXISRAM",
+            "SRAM1",
+            "SRAM2",
+            "SRAM3",
+            "SRAM4",
+            "BKPSRAM"
           ]
         },
         {
@@ -3889,6 +3903,16 @@
               "dma": "MDMA",
               "request": 15
             }
+          ],
+          "dma_memory_regions": [
+            "BANK_1",
+            "BANK_2",
+            "AXISRAM",
+            "SRAM1",
+            "SRAM2",
+            "SRAM3",
+            "SRAM4",
+            "BKPSRAM"
           ]
         },
         {

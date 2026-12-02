@@ -5227,6 +5227,9 @@
               "interrupt": "LPDMA1_Channel3"
             }
           ],
+          "dma_memory_regions": [
+            "SRAM4"
+          ],
           "triggers": [
             {
               "signal": "LPDMA_TRG0",

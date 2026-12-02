@@ -2264,6 +2264,14 @@
               "signal": "CH7",
               "interrupt": "DMA1_Stream7"
             }
+          ],
+          "dma_memory_regions": [
+            "BANK_1_REGION_1",
+            "BANK_1_REGION_2",
+            "BANK_1_REGION_3",
+            "OTP",
+            "SRAM",
+            "SRAM2"
           ]
         },
         {
@@ -2323,6 +2331,14 @@
               "signal": "CH7",
               "interrupt": "DMA2_Stream7"
             }
+          ],
+          "dma_memory_regions": [
+            "BANK_1_REGION_1",
+            "BANK_1_REGION_2",
+            "BANK_1_REGION_3",
+            "OTP",
+            "SRAM",
+            "SRAM2"
           ]
         },
         {

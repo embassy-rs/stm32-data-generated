@@ -125,21 +125,13 @@
         "name": "EN1",
         "description": "enable compensation cell for VDDIO power rail\r This bit enables the I/O compensation cell.",
         "bit_offset": 0,
-        "bit_size": 1,
-        "array": {
-          "len": 2,
-          "stride": 2
-        }
+        "bit_size": 1
       },
       {
         "name": "CS1",
         "description": "code selection for VDDIO power rail (reset value set to 1)\r This bit selects the code to be applied for the I/O compensation cell.",
         "bit_offset": 1,
         "bit_size": 1,
-        "array": {
-          "len": 2,
-          "stride": 2
-        },
         "enum": "CS"
       },
       {
@@ -159,11 +151,7 @@
         "name": "RDY1",
         "description": "VDDIO compensation cell ready flag\r This bit provides the status of the compensation cell.",
         "bit_offset": 8,
-        "bit_size": 1,
-        "array": {
-          "len": 2,
-          "stride": 1
-        }
+        "bit_size": 1
       },
       {
         "name": "RDY2",

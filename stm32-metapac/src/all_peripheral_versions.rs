@@ -44,7 +44,7 @@ pub static ALL_PERIPHERAL_VERSIONS: &[(&str, &[&str])] = &[
     ("dlyb", &["v1"]),
     ("dlybsd", &["v1"]),
     ("dma", &["v1", "v2"]),
-    ("dma2d", &["v1", "v2"]),
+    ("dma2d", &["v1", "v2", "v3"]),
     ("dmamux", &["v1"]),
     ("dsihost", &["u5", "v1"]),
     ("dts", &["v1"]),

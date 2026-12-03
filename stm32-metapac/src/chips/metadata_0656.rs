@@ -1606,7 +1606,12 @@ pub(crate) static PERIPHERALS: &[Peripheral] = &[
     Peripheral {
         name: "GFXTIM",
         address: 0x50004000,
-        registers: None,
+        registers: Some(PeripheralRegisters {
+            kind: "gfxtim",
+            version: "v1",
+            block: "GFXTIM",
+            ir: &gfxtim::REGISTERS,
+        }),
         rcc: Some(PeripheralRcc {
             bus_clock: "PCLK5",
             kernel_clock: Clock("PCLK5"),
@@ -8727,6 +8732,8 @@ pub mod fdcanram;
 pub mod flash;
 #[path = "../registers/fmc_v3x1.rs"]
 pub mod fmc;
+#[path = "../registers/gfxtim_v1.rs"]
+pub mod gfxtim;
 #[path = "../registers/gpdma_v1.rs"]
 pub mod gpdma;
 #[path = "../registers/gpio_v2.rs"]

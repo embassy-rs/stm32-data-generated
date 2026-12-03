@@ -1305,28 +1305,28 @@ pub mod regs {
         pub const fn set_sram5en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 29usize)) | (((val as u32) & 0x01) << 29usize);
         }
-        #[doc = "SRAM3 clock enable Set and reset by software."]
-        #[must_use]
-        #[inline(always)]
-        pub const fn sram3en(&self) -> bool {
-            let val = (self.0 >> 30usize) & 0x01;
-            val != 0
-        }
-        #[doc = "SRAM3 clock enable Set and reset by software."]
-        #[inline(always)]
-        pub const fn set_sram3en(&mut self, val: bool) {
-            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
-        }
         #[doc = "SRAM2 clock enable Set and reset by software."]
         #[must_use]
         #[inline(always)]
         pub const fn sram2en(&self) -> bool {
-            let val = (self.0 >> 31usize) & 0x01;
+            let val = (self.0 >> 30usize) & 0x01;
             val != 0
         }
         #[doc = "SRAM2 clock enable Set and reset by software."]
         #[inline(always)]
         pub const fn set_sram2en(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
+        }
+        #[doc = "SRAM3 clock enable Set and reset by software."]
+        #[must_use]
+        #[inline(always)]
+        pub const fn sram3en(&self) -> bool {
+            let val = (self.0 >> 31usize) & 0x01;
+            val != 0
+        }
+        #[doc = "SRAM3 clock enable Set and reset by software."]
+        #[inline(always)]
+        pub const fn set_sram3en(&mut self, val: bool) {
             self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
         }
     }
@@ -1367,8 +1367,8 @@ pub mod regs {
                 .field("gpioken", &self.gpioken())
                 .field("sram4en", &self.sram4en())
                 .field("sram5en", &self.sram5en())
-                .field("sram3en", &self.sram3en())
                 .field("sram2en", &self.sram2en())
+                .field("sram3en", &self.sram3en())
                 .finish()
         }
     }
@@ -1377,7 +1377,7 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Ahb2enr {{ gpioaen: {=bool:?}, gpioben: {=bool:?}, gpiocen: {=bool:?}, gpioden: {=bool:?}, gpioeen: {=bool:?}, gpiofen: {=bool:?}, gpiogen: {=bool:?}, gpiohen: {=bool:?}, gpioien: {=bool:?}, gpiojen: {=bool:?}, adc12en: {=bool:?}, dac1en: {=bool:?}, dcmi_pssien: {=bool:?}, otgphyen: {=bool:?}, otghsen: {=bool:?}, otgfsen: {=bool:?}, aesen: {=bool:?}, hashen: {=bool:?}, rngen: {=bool:?}, pkaen: {=bool:?}, saesen: {=bool:?}, ccben: {=bool:?}, adc3en: {=bool:?}, adf1en: {=bool:?}, gpioken: {=bool:?}, sram4en: {=bool:?}, sram5en: {=bool:?}, sram3en: {=bool:?}, sram2en: {=bool:?} }}",
+                "Ahb2enr {{ gpioaen: {=bool:?}, gpioben: {=bool:?}, gpiocen: {=bool:?}, gpioden: {=bool:?}, gpioeen: {=bool:?}, gpiofen: {=bool:?}, gpiogen: {=bool:?}, gpiohen: {=bool:?}, gpioien: {=bool:?}, gpiojen: {=bool:?}, adc12en: {=bool:?}, dac1en: {=bool:?}, dcmi_pssien: {=bool:?}, otgphyen: {=bool:?}, otghsen: {=bool:?}, otgfsen: {=bool:?}, aesen: {=bool:?}, hashen: {=bool:?}, rngen: {=bool:?}, pkaen: {=bool:?}, saesen: {=bool:?}, ccben: {=bool:?}, adc3en: {=bool:?}, adf1en: {=bool:?}, gpioken: {=bool:?}, sram4en: {=bool:?}, sram5en: {=bool:?}, sram2en: {=bool:?}, sram3en: {=bool:?} }}",
                 self.gpioaen(),
                 self.gpioben(),
                 self.gpiocen(),
@@ -1405,8 +1405,8 @@ pub mod regs {
                 self.gpioken(),
                 self.sram4en(),
                 self.sram5en(),
-                self.sram3en(),
-                self.sram2en()
+                self.sram2en(),
+                self.sram3en()
             )
         }
     }

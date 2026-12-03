@@ -436,18 +436,11 @@ pub(crate) static REGISTERS: IR = IR {
             name: "Htcfg",
             description: None,
             bit_size: 32,
-            variants: &[
-                EnumVariant {
-                    name: "Magic",
-                    description: Some("Magic number to be written before any write (0x1759_0ABC)"),
-                    value: 391711420,
-                },
-                EnumVariant {
-                    name: "Recommended",
-                    description: Some("Recommended value for RNG certification (0x0000_AA74)"),
-                    value: 43636,
-                },
-            ],
+            variants: &[EnumVariant {
+                name: "Recommended",
+                description: Some("Recommended RNG_HTCR0 value (0x0000_AAC7)"),
+                value: 43719,
+            }],
         },
         Enum {
             name: "Nistc",
@@ -474,14 +467,14 @@ pub(crate) static REGISTERS: IR = IR {
             bit_size: 8,
             variants: &[
                 EnumVariant {
-                    name: "ConfigA",
-                    description: Some("Recommended value for config A (NIST certifiable)"),
-                    value: 15,
+                    name: "ConfigB",
+                    description: Some("Recommended value for config B"),
+                    value: 131,
                 },
                 EnumVariant {
-                    name: "ConfigB",
-                    description: Some("Recommended value for config B (not NIST certifiable)"),
-                    value: 24,
+                    name: "ConfigC",
+                    description: Some("Recommended value for config C"),
+                    value: 132,
                 },
             ],
         },
@@ -490,8 +483,8 @@ pub(crate) static REGISTERS: IR = IR {
             description: None,
             bit_size: 3,
             variants: &[EnumVariant {
-                name: "ConfigAB",
-                description: Some("Recommended value for config A and B"),
+                name: "ConfigBC",
+                description: Some("Recommended value for config B and C"),
                 value: 0,
             }],
         },
@@ -499,18 +492,11 @@ pub(crate) static REGISTERS: IR = IR {
             name: "RngConfig3",
             description: None,
             bit_size: 4,
-            variants: &[
-                EnumVariant {
-                    name: "ConfigA",
-                    description: Some("Recommended value for config A (NIST certifiable)"),
-                    value: 13,
-                },
-                EnumVariant {
-                    name: "ConfigB",
-                    description: Some("Recommended value for config B (not NIST certifiable)"),
-                    value: 0,
-                },
-            ],
+            variants: &[EnumVariant {
+                name: "ConfigBC",
+                description: Some("Recommended value for config B and C"),
+                value: 15,
+            }],
         },
     ],
 };

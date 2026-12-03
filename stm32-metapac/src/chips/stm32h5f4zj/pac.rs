@@ -734,8 +734,9 @@ pub const IWDG: iwdg::Iwdg = unsafe { iwdg::Iwdg::from_ptr(0x4000_3000usize as _
 pub const OPAMP1: opamp::Opamp = unsafe { opamp::Opamp::from_ptr(0x4000_3400usize as _) };
 pub const SPI2: spi::Spi = unsafe { spi::Spi::from_ptr(0x4000_3800usize as _) };
 pub const SPI3: spi::Spi = unsafe { spi::Spi::from_ptr(0x4000_3c00usize as _) };
-pub const COMP1: comp::Comp = unsafe { comp::Comp::from_ptr(0x4000_400cusize as _) };
-pub const COMP2: comp::Comp = unsafe { comp::Comp::from_ptr(0x4000_4010usize as _) };
+pub const COMP12: comp::CompCommon = unsafe { comp::CompCommon::from_ptr(0x4000_4000usize as _) };
+pub const COMP1: comp::CompChannel = unsafe { comp::CompChannel::from_ptr(0x4000_400cusize as _) };
+pub const COMP2: comp::CompChannel = unsafe { comp::CompChannel::from_ptr(0x4000_4010usize as _) };
 pub const USART2: usart::Usart = unsafe { usart::Usart::from_ptr(0x4000_4400usize as _) };
 pub const USART3: usart::Usart = unsafe { usart::Usart::from_ptr(0x4000_4800usize as _) };
 pub const UART4: usart::Usart = unsafe { usart::Usart::from_ptr(0x4000_4c00usize as _) };
@@ -773,7 +774,7 @@ pub const SPI6: spi::Spi = unsafe { spi::Spi::from_ptr(0x4001_5000usize as _) };
 pub const SAI1: sai::Sai = unsafe { sai::Sai::from_ptr(0x4001_5400usize as _) };
 pub const SAI2: sai::Sai = unsafe { sai::Sai::from_ptr(0x4001_5800usize as _) };
 pub const LTDC: ltdc::Ltdc = unsafe { ltdc::Ltdc::from_ptr(0x4001_6c00usize as _) };
-pub const GFXTIM: *mut () = 0x4001_7400usize as _;
+pub const GFXTIM: gfxtim::Gfxtim = unsafe { gfxtim::Gfxtim::from_ptr(0x4001_7400usize as _) };
 pub const GPDMA1: gpdma::Gpdma = unsafe { gpdma::Gpdma::from_ptr(0x4002_0000usize as _) };
 pub const GPDMA2: gpdma::Gpdma = unsafe { gpdma::Gpdma::from_ptr(0x4002_1000usize as _) };
 pub const FLASH: flash::Flash = unsafe { flash::Flash::from_ptr(0x4002_2000usize as _) };
@@ -783,7 +784,7 @@ pub const FMAC: fmac::Fmac = unsafe { fmac::Fmac::from_ptr(0x4002_3c00usize as _
 pub const MDF1: *mut () = 0x4002_5000usize as _;
 pub const RAMCFG: ramcfg::Ramcfg = unsafe { ramcfg::Ramcfg::from_ptr(0x4002_6000usize as _) };
 pub const ETH: eth::Eth = unsafe { eth::Eth::from_ptr(0x4002_8000usize as _) };
-pub const DMA2D: bdma::Dma = unsafe { bdma::Dma::from_ptr(0x4002_a000usize as _) };
+pub const DMA2D: dma2d::Dma2d = unsafe { dma2d::Dma2d::from_ptr(0x4002_a000usize as _) };
 pub const JPEG: jpeg::Jpeg = unsafe { jpeg::Jpeg::from_ptr(0x4002_b000usize as _) };
 pub const ICACHE: icache::Icache = unsafe { icache::Icache::from_ptr(0x4003_0400usize as _) };
 pub const DCACHE1: dcache::Dcache = unsafe { dcache::Dcache::from_ptr(0x4003_1400usize as _) };
@@ -866,13 +867,11 @@ pub mod adc;
 pub mod adccommon;
 #[path = "../../peripherals/aes_v3b.rs"]
 pub mod aes;
-#[path = "../../peripherals/bdma_v1.rs"]
-pub mod bdma;
 #[path = "../../peripherals/can_fdcan_v1.rs"]
 pub mod can;
 #[path = "../../peripherals/cec_v2.rs"]
 pub mod cec;
-#[path = "../../peripherals/comp_h5.rs"]
+#[path = "../../peripherals/comp_c5.rs"]
 pub mod comp;
 #[path = "../../peripherals/cordic_v1.rs"]
 pub mod cordic;
@@ -890,6 +889,8 @@ pub mod dcache;
 pub mod dcmi;
 #[path = "../../peripherals/dlyb_v1.rs"]
 pub mod dlyb;
+#[path = "../../peripherals/dma2d_v3.rs"]
+pub mod dma2d;
 #[path = "../../peripherals/dts_v1.rs"]
 pub mod dts;
 #[path = "../../peripherals/eth_v2.rs"]
@@ -904,6 +905,8 @@ pub mod flash;
 pub mod fmac;
 #[path = "../../peripherals/fmc_v4.rs"]
 pub mod fmc;
+#[path = "../../peripherals/gfxtim_v1.rs"]
+pub mod gfxtim;
 #[path = "../../peripherals/gpdma_v1_h5_ef.rs"]
 pub mod gpdma;
 #[path = "../../peripherals/gpio_v2.rs"]

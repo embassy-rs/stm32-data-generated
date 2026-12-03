@@ -231,7 +231,7 @@ pub(crate) static REGISTERS: IR = IR {
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 0 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 2 })),
+                    array: None,
                     enumm: None,
                 },
                 Field {
@@ -241,7 +241,7 @@ pub(crate) static REGISTERS: IR = IR {
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 1 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 2 })),
+                    array: None,
                     enumm: Some("Cs"),
                 },
                 Field {
@@ -267,7 +267,7 @@ pub(crate) static REGISTERS: IR = IR {
                     ),
                     bit_offset: BitOffset::Regular(RegularBitOffset { offset: 8 }),
                     bit_size: 1,
-                    array: Some(Array::Regular(RegularArray { len: 2, stride: 1 })),
+                    array: None,
                     enumm: None,
                 },
                 Field {

@@ -715,7 +715,7 @@ pub const CORDIC: cordic::Cordic = unsafe { cordic::Cordic::from_ptr(0x4800_4400
 pub const RNG: rng::Rng = unsafe { rng::Rng::from_ptr(0x4802_0000usize as _) };
 pub const HASH: hash::Hash = unsafe { hash::Hash::from_ptr(0x4802_0400usize as _) };
 pub const DCMIPP: *mut () = 0x5000_2000usize as _;
-pub const GFXTIM: *mut () = 0x5000_4000usize as _;
+pub const GFXTIM: gfxtim::Gfxtim = unsafe { gfxtim::Gfxtim::from_ptr(0x5000_4000usize as _) };
 pub const HPDMA1: gpdma::Gpdma = unsafe { gpdma::Gpdma::from_ptr(0x5200_0000usize as _) };
 pub const DMA2D: dma2d::Dma2d = unsafe { dma2d::Dma2d::from_ptr(0x5200_1000usize as _) };
 pub const FLASH: flash::Flash = unsafe { flash::Flash::from_ptr(0x5200_2000usize as _) };
@@ -794,6 +794,8 @@ pub mod fdcanram;
 pub mod flash;
 #[path = "../../peripherals/fmc_v3x1.rs"]
 pub mod fmc;
+#[path = "../../peripherals/gfxtim_v1.rs"]
+pub mod gfxtim;
 #[path = "../../peripherals/gpdma_v1.rs"]
 pub mod gpdma;
 #[path = "../../peripherals/gpio_v2.rs"]

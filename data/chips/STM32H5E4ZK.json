@@ -2899,8 +2899,8 @@
           "address": 1073758220,
           "registers": {
             "kind": "comp",
-            "version": "h5",
-            "block": "COMP"
+            "version": "c5",
+            "block": "COMP_CHANNEL"
           },
           "rcc": {
             "bus_clock": "PCLK1",
@@ -2959,12 +2959,37 @@
           ]
         },
         {
+          "name": "COMP12",
+          "address": 1073758208,
+          "registers": {
+            "kind": "comp",
+            "version": "c5",
+            "block": "COMP_COMMON"
+          },
+          "rcc": {
+            "bus_clock": "PCLK1",
+            "kernel_clock": "PCLK1",
+            "enable": {
+              "register": "APB1LENR",
+              "field": "COMPEN"
+            },
+            "reset": {
+              "register": "APB1LRSTR",
+              "field": "COMPRST"
+            },
+            "stop_enable": {
+              "register": "APB1LLPENR",
+              "field": "COMPLPEN"
+            }
+          }
+        },
+        {
           "name": "COMP2",
           "address": 1073758224,
           "registers": {
             "kind": "comp",
-            "version": "h5",
-            "block": "COMP"
+            "version": "c5",
+            "block": "COMP_CHANNEL"
           },
           "rcc": {
             "bus_clock": "PCLK1",
@@ -3578,9 +3603,9 @@
           "name": "DMA2D",
           "address": 1073913856,
           "registers": {
-            "kind": "bdma",
-            "version": "v1",
-            "block": "DMA"
+            "kind": "dma2d",
+            "version": "v3",
+            "block": "DMA2D"
           },
           "rcc": {
             "bus_clock": "HCLK1",
@@ -4347,6 +4372,11 @@
         {
           "name": "GFXTIM",
           "address": 1073837056,
+          "registers": {
+            "kind": "gfxtim",
+            "version": "v1",
+            "block": "GFXTIM"
+          },
           "rcc": {
             "bus_clock": "PCLK2",
             "kernel_clock": "PCLK2",
@@ -7926,40 +7956,32 @@
           },
           "pins": [
             {
-              "pin": "PA0",
-              "signal": "VINP2"
+              "pin": "PA4",
+              "signal": "VINM"
             },
             {
               "pin": "PA4",
-              "signal": "VINM"
+              "signal": "VINM1"
             },
             {
               "pin": "PA5",
               "signal": "VINP"
             },
             {
-              "pin": "PA7",
-              "signal": "VOUT"
-            },
-            {
-              "pin": "PB0",
-              "signal": "VINP0"
-            },
-            {
-              "pin": "PB1",
-              "signal": "VINM1"
+              "pin": "PA5",
+              "signal": "VINP2"
             },
             {
               "pin": "PB1",
               "signal": "VOUT"
-            },
-            {
-              "pin": "PC5",
-              "signal": "VINM0"
             },
             {
               "pin": "PE11",
               "signal": "VINP"
+            },
+            {
+              "pin": "PE11",
+              "signal": "VINP0"
             },
             {
               "pin": "PE12",
@@ -7968,6 +7990,10 @@
             {
               "pin": "PE13",
               "signal": "VINM"
+            },
+            {
+              "pin": "PE13",
+              "signal": "VINM0"
             }
           ]
         },

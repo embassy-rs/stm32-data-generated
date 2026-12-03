@@ -635,10 +635,8 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct Htcfg(u32);
     impl Htcfg {
-        #[doc = "Recommended value for RNG certification (0x0000_AA74)"]
-        pub const Recommended: Self = Self(0xaa74);
-        #[doc = "Magic number to be written before any write (0x1759_0ABC)"]
-        pub const Magic: Self = Self(0x1759_0abc);
+        #[doc = "Recommended RNG_HTCR0 value (0x0000_AAC7)"]
+        pub const Recommended: Self = Self(0xaac7);
     }
     impl Htcfg {
         pub const fn from_bits(val: u32) -> Htcfg {
@@ -652,8 +650,7 @@ pub mod vals {
     impl core::fmt::Debug for Htcfg {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
-                0xaa74 => f.write_str("Recommended"),
-                0x1759_0abc => f.write_str("Magic"),
+                0xaac7 => f.write_str("Recommended"),
                 other => core::write!(f, "0x{:02X}", other),
             }
         }
@@ -662,8 +659,7 @@ pub mod vals {
     impl defmt::Format for Htcfg {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
-                0xaa74 => defmt::write!(f, "Recommended"),
-                0x1759_0abc => defmt::write!(f, "Magic"),
+                0xaac7 => defmt::write!(f, "Recommended"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
         }
@@ -716,10 +712,10 @@ pub mod vals {
     #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
     pub struct RngConfig1(u8);
     impl RngConfig1 {
-        #[doc = "Recommended value for config A (NIST certifiable)"]
-        pub const ConfigA: Self = Self(0x0f);
-        #[doc = "Recommended value for config B (not NIST certifiable)"]
-        pub const ConfigB: Self = Self(0x18);
+        #[doc = "Recommended value for config B"]
+        pub const ConfigB: Self = Self(0x83);
+        #[doc = "Recommended value for config C"]
+        pub const ConfigC: Self = Self(0x84);
     }
     impl RngConfig1 {
         pub const fn from_bits(val: u8) -> RngConfig1 {
@@ -733,8 +729,8 @@ pub mod vals {
     impl core::fmt::Debug for RngConfig1 {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             match self.0 {
-                0x0f => f.write_str("ConfigA"),
-                0x18 => f.write_str("ConfigB"),
+                0x83 => f.write_str("ConfigB"),
+                0x84 => f.write_str("ConfigC"),
                 other => core::write!(f, "0x{:02X}", other),
             }
         }
@@ -743,8 +739,8 @@ pub mod vals {
     impl defmt::Format for RngConfig1 {
         fn format(&self, f: defmt::Formatter) {
             match self.0 {
-                0x0f => defmt::write!(f, "ConfigA"),
-                0x18 => defmt::write!(f, "ConfigB"),
+                0x83 => defmt::write!(f, "ConfigB"),
+                0x84 => defmt::write!(f, "ConfigC"),
                 other => defmt::write!(f, "0x{:02X}", other),
             }
         }
@@ -766,8 +762,8 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum RngConfig2 {
-        #[doc = "Recommended value for config A and B"]
-        ConfigAB = 0x0,
+        #[doc = "Recommended value for config B and C"]
+        ConfigBC = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
@@ -803,8 +799,7 @@ pub mod vals {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[cfg_attr(feature = "defmt", derive(defmt::Format))]
     pub enum RngConfig3 {
-        #[doc = "Recommended value for config B (not NIST certifiable)"]
-        ConfigB = 0x0,
+        _RESERVED_0 = 0x0,
         _RESERVED_1 = 0x01,
         _RESERVED_2 = 0x02,
         _RESERVED_3 = 0x03,
@@ -817,10 +812,10 @@ pub mod vals {
         _RESERVED_a = 0x0a,
         _RESERVED_b = 0x0b,
         _RESERVED_c = 0x0c,
-        #[doc = "Recommended value for config A (NIST certifiable)"]
-        ConfigA = 0x0d,
+        _RESERVED_d = 0x0d,
         _RESERVED_e = 0x0e,
-        _RESERVED_f = 0x0f,
+        #[doc = "Recommended value for config B and C"]
+        ConfigBC = 0x0f,
     }
     impl RngConfig3 {
         #[inline(always)]

@@ -2965,6 +2965,11 @@
         {
           "name": "GFXTIM",
           "address": 1342193664,
+          "registers": {
+            "kind": "gfxtim",
+            "version": "v1",
+            "block": "GFXTIM"
+          },
           "rcc": {
             "bus_clock": "PCLK5",
             "kernel_clock": "PCLK5",

@@ -15,14 +15,14 @@ The following table shows which STM32 peripheral versions are supported across d
 | [ADF](#adf) | | | | | | | | | | | | ❌ | ❌ | ❌ | | | | | | | v1 | | v1 | v1 | | | | |
 | [AES](#aes) | | v3b | | | | | v1 | f7 | v2 | v2 | v3b | v3b | | | v1 | v1 | v1 | v1 | v2 | | | v2 | v3a | v3a | v2, ❌ | | v3b | v2 |
 | [AFIO](#afio) | | | | f1 | | | | | | | | | | | | | | | | | | | | | | | | |
-| [BDMA](#bdma) | v1 | | v1, v2 | v1 | | v1 | | | v1 | v1 | | v1 | v1 | | v2 | v1 | v2 | v1 | v1 | v1 | | v1 | | | v1 | v1 | | v1 |
+| [BDMA](#bdma) | v1 | | v1, v2 | v1 | | v1 | | | v1 | v1 | | | v1 | | v2 | v1 | v2 | v1 | v1 | v1 | | v1 | | | v1 | v1 | | v1 |
 | [BKP](#bkp) | | | | v1 | | | | | | | | | | | | | | | | | | | | | | | | |
 | [BSEC](#bsec) | | | | | | | | | | | | | | | | | | | | v2 | v2 | | | | | | | |
 | [CACHEAXI](#cacheaxi) | | | | | | | | | | | | | | | | | | | | | n6 | | | | | | | |
 | [CAN](#can) | fdcan_v1 | fdcan_v1 | bxcan | bxcan | bxcan | bxcan | bxcan | bxcan | fdcan_v1 | fdcan_v1 | fdcan_v1 | fdcan_v1 | fdcan_v1, fdcan_v2 | | | | bxcan | bxcan | fdcan_v1 | fdcan_v2 | fdcan_v2 | | fdcan_v1 | fdcan_v1 | | | | |
 | [CCB](#ccb) | | v2 | | | | | | | | | v2 | ❌ | | | | | | | | | | | v1 | | | | | |
 | [CEC](#cec) | | | v2 | v1 | | v2 | v2 | v2 | v2 | | | v2 | v2 | | | | | | | v2 | | | | | | | | |
-| [COMP](#comp) | | c5 | f3_v1 | | | f3_v1, f3_v2 | | | v1 | v2 | g5 | h5 | h7_a, h7_b | ❌ | l0 | l1 | v3 | v3 | v3 | | | u0 | u3 | u5 | v3 | | u5 | v3 |
+| [COMP](#comp) | | c5 | f3_v1 | | | f3_v1, f3_v2 | | | v1 | v2 | g5 | c5, h5 | h7_a, h7_b | ❌ | l0 | l1 | v3 | v3 | v3 | | | u0 | u3 | u5 | v3 | | u5 | v3 |
 | [CORDIC](#cordic) | | v1 | | | | | | | | v1 | v1 | v1 | v1 | v1 | | | | | | | | | | v1 | | | | |
 | [CRC](#crc) | v3 | v3 | v2, v3 | v1 | v1 | v3 | v1 | v3 | v3 | v3 | v3_h5_ef | v3, v3_h5_ef | v3 | v3 | v3 | v1 | v3 | v3 | v3 | ❌ | v3 | v3 | v3 | v3 | v3 | v3 | v3 | v3 |
 | [CRS](#crs) | v1 | v1 | v1 | | | | | | v1 | v1 | v1 | v1 | v1 | v1 | v1 | | v1 | v1 | v1 | | | v1 | v1 | v1 | v1 | | | |
@@ -38,7 +38,7 @@ The following table shows which STM32 peripheral versions are supported across d
 | [DLYB](#dlyb) | | | | | | | | | | | | v1 | v1 | | | | | | | | | | v1 | v1 | | | | |
 | [DLYBSD](#dlybsd) | | | | | | | | | | | | | | | | | | | | | v1 | | | | | | | |
 | [DMA](#dma) | | | | | v2 | | v2 | v2 | | | | | v1 | | | | | | | | | | | | | | | |
-| [DMA2D](#dma2d) | | | | | | | v1 | v1 | | | | | v2 | | | | v1 | v1 | | | v1 | | | v2 | | | | |
+| [DMA2D](#dma2d) | | | | | | | v1 | v1 | | | | v3 | v2 | | | | v1 | v1 | | | v1 | | | v2 | | | | |
 | [DMAMUX](#dmamux) | v1 | | | | | | | | v1 | v1 | | | v1 | | | | | v1 | v1 | v1 | | v1 | | | v1 | v1 | | v1 |
 | [DSIHOST](#dsihost) | | | | | | | v1 | v1 | | | | | v1 | | | | | v1 | | ❌ | | | | u5 | | | | |
 | [DTS](#dts) | | | | | | | | | | | v1 | v1 | v1 | v1 | | | | | | v1 | v1 | | | | | | | |
@@ -52,7 +52,7 @@ The following table shows which STM32 peripheral versions are supported across d
 | [FMPI2C](#fmpi2c) | | | | | | | v2 | | | | | | | | | | | | | | | | | | | | | |
 | [FSMC](#fsmc) | | | | v1x0, v1x3 | v1x3 | v2x3 | v1x0, v1x3 | | | v4x1 | | | | | | v1x0 | v3x1 | v3x2, v4x1 | v4x1 | | | | | v5x1 | | | | |
 | [GFXMMU](#gfxmmu) | | | | | | | | | | | | | ❌ | | | | | v1 | | | n6 | | | v2 | | | | |
-| [GFXTIM](#gfxtim) | | | | | | | | | | | | ❌ | ❌ | | | | | | | | v1 | | | v1 | | | | |
+| [GFXTIM](#gfxtim) | | | | | | | | | | | | v1 | v1 | | | | | | | | v1 | | | v1 | | | | |
 | [GPDMA](#gpdma) | | | | | | | | | | | v1 | v1, v1_h5_ef | v1 | v1 | | | | | | | v1 | | v1 | v1 | | | v1 | |
 | [GPIO](#gpio) | v2 | v2 | v2 | v1 | v2 | v2 | v2 | v2 | v2 | v2 | v2 | v2 | v2 | v2 | v2 | v2 | v2, v2_l478 | v2 | v2 | v2 | v2 | v2 | v2 | v2 | v2 | v2 | v2 | v2 |
 | [GPU](#gpu) | | | | | | | | | | | | | | | | | | | | ❌ | | | | | | | | |
@@ -191,7 +191,7 @@ The following table shows which STM32 peripheral versions are supported across d
 
 **Versions by family:**
 
-- **v1**: STM32C0, STM32F0, STM32F1, STM32F3, STM32G0, STM32G4, STM32H5, STM32H7, STM32L1, STM32L4+, STM32L5, STM32MP1, STM32U0, STM32WB, STM32WB0, STM32WL
+- **v1**: STM32C0, STM32F0, STM32F1, STM32F3, STM32G0, STM32G4, STM32H7, STM32L1, STM32L4+, STM32L5, STM32MP1, STM32U0, STM32WB, STM32WB0, STM32WL
 - **v2**: STM32F0, STM32L0, STM32L4
 
 ### BKP
@@ -239,7 +239,7 @@ The following table shows which STM32 peripheral versions are supported across d
 
 **Versions by family:**
 
-- **c5**: STM32C5
+- **c5**: STM32C5, STM32H5
 - **f3_v1**: STM32F0, STM32F3
 - **f3_v2**: STM32F3
 - **g5**: STM32G5
@@ -397,6 +397,7 @@ The following table shows which STM32 peripheral versions are supported across d
 
 - **v1**: STM32F4, STM32F7, STM32L4, STM32L4+, STM32N6
 - **v2**: STM32H7, STM32U5
+- **v3**: STM32H5
 
 ### DMAMUX
 
@@ -549,8 +550,7 @@ The following table shows which STM32 peripheral versions are supported across d
 
 **Versions by family:**
 
-- **v1**: STM32N6, STM32U5
-- **❌ Unsupported**: STM32H5, STM32H7
+- **v1**: STM32H5, STM32H7, STM32N6, STM32U5
 
 ### GPDMA
 

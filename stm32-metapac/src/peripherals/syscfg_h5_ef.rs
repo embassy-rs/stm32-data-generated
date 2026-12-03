@@ -124,34 +124,26 @@ pub mod regs {
         #[doc = "enable compensation cell for VDDIO power rail This bit enables the I/O compensation cell."]
         #[must_use]
         #[inline(always)]
-        pub const fn en1(&self, n: usize) -> bool {
-            assert!(n < 2usize);
-            let offs = 0usize + n * 2usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn en1(&self) -> bool {
+            let val = (self.0 >> 0usize) & 0x01;
             val != 0
         }
         #[doc = "enable compensation cell for VDDIO power rail This bit enables the I/O compensation cell."]
         #[inline(always)]
-        pub const fn set_en1(&mut self, n: usize, val: bool) {
-            assert!(n < 2usize);
-            let offs = 0usize + n * 2usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        pub const fn set_en1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
         }
         #[doc = "code selection for VDDIO power rail (reset value set to 1) This bit selects the code to be applied for the I/O compensation cell."]
         #[must_use]
         #[inline(always)]
-        pub const fn cs1(&self, n: usize) -> super::vals::Cs {
-            assert!(n < 2usize);
-            let offs = 1usize + n * 2usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn cs1(&self) -> super::vals::Cs {
+            let val = (self.0 >> 1usize) & 0x01;
             super::vals::Cs::from_bits(val as u8)
         }
         #[doc = "code selection for VDDIO power rail (reset value set to 1) This bit selects the code to be applied for the I/O compensation cell."]
         #[inline(always)]
-        pub const fn set_cs1(&mut self, n: usize, val: super::vals::Cs) {
-            assert!(n < 2usize);
-            let offs = 1usize + n * 2usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val.to_bits() as u32) & 0x01) << offs);
+        pub const fn set_cs1(&mut self, val: super::vals::Cs) {
+            self.0 = (self.0 & !(0x01 << 1usize)) | (((val.to_bits() as u32) & 0x01) << 1usize);
         }
         #[doc = "enable compensation cell for VDDIO2 power rail."]
         #[must_use]
@@ -180,18 +172,14 @@ pub mod regs {
         #[doc = "VDDIO compensation cell ready flag This bit provides the status of the compensation cell."]
         #[must_use]
         #[inline(always)]
-        pub const fn rdy1(&self, n: usize) -> bool {
-            assert!(n < 2usize);
-            let offs = 8usize + n * 1usize;
-            let val = (self.0 >> offs) & 0x01;
+        pub const fn rdy1(&self) -> bool {
+            let val = (self.0 >> 8usize) & 0x01;
             val != 0
         }
         #[doc = "VDDIO compensation cell ready flag This bit provides the status of the compensation cell."]
         #[inline(always)]
-        pub const fn set_rdy1(&mut self, n: usize, val: bool) {
-            assert!(n < 2usize);
-            let offs = 8usize + n * 1usize;
-            self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+        pub const fn set_rdy1(&mut self, val: bool) {
+            self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
         }
         #[doc = "VDDIO2 compensation cell ready flag."]
         #[must_use]
@@ -216,14 +204,11 @@ pub mod regs {
     impl core::fmt::Debug for Cccsr {
         fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
             f.debug_struct("Cccsr")
-                .field("en1[0]", &self.en1(0usize))
-                .field("en1[1]", &self.en1(1usize))
-                .field("cs1[0]", &self.cs1(0usize))
-                .field("cs1[1]", &self.cs1(1usize))
+                .field("en1", &self.en1())
+                .field("cs1", &self.cs1())
                 .field("en2", &self.en2())
                 .field("cs2", &self.cs2())
-                .field("rdy1[0]", &self.rdy1(0usize))
-                .field("rdy1[1]", &self.rdy1(1usize))
+                .field("rdy1", &self.rdy1())
                 .field("rdy2", &self.rdy2())
                 .finish()
         }
@@ -233,15 +218,12 @@ pub mod regs {
         fn format(&self, f: defmt::Formatter) {
             defmt::write!(
                 f,
-                "Cccsr {{ en1[0]: {=bool:?}, en1[1]: {=bool:?}, cs1[0]: {:?}, cs1[1]: {:?}, en2: {=bool:?}, cs2: {:?}, rdy1[0]: {=bool:?}, rdy1[1]: {=bool:?}, rdy2: {=bool:?} }}",
-                self.en1(0usize),
-                self.en1(1usize),
-                self.cs1(0usize),
-                self.cs1(1usize),
+                "Cccsr {{ en1: {=bool:?}, cs1: {:?}, en2: {=bool:?}, cs2: {:?}, rdy1: {=bool:?}, rdy2: {=bool:?} }}",
+                self.en1(),
+                self.cs1(),
                 self.en2(),
                 self.cs2(),
-                self.rdy1(0usize),
-                self.rdy1(1usize),
+                self.rdy1(),
                 self.rdy2()
             )
         }

@@ -1447,7 +1447,7 @@
   ],
   "adc_calibration": {
     "vrefint": {
-      "vref_mv": 3000,
+      "vref_mv": 3600,
       "cal_bits": 12
     },
     "temp": {

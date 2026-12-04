@@ -89,7 +89,7 @@ pub static METADATA: Metadata = Metadata {
     }),
     adc_calibration: Some(AdcCalibration {
         vrefint: Some(VrefCalibration {
-            vref_mv: 3000,
+            vref_mv: 3600,
             cal_bits: 12,
         }),
         temp: Some(TempCalibration::TwoPoint(TwoPointTempCal {
